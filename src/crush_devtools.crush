@@ -1,0 +1,8 @@
+// crush-devtools: meta-package. It has no logic of its own; importing it pulls in every member.
+import crush_test
+import diff
+import snapshot
+
+pub fn members() {
+    return ["crush-test", "diff", "snapshot"]
+}

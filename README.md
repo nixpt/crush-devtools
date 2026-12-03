@@ -13,3 +13,8 @@ crush-pkg does not resolve a dependency's own dependencies. An app that depends 
 transitive resolution, or a registry expands a bundle into direct dependencies
 (`crush-pkg add crush-devtools`), treat this as the canonical member list plus a compile check.
 Path dependencies assume the sibling layout (`../x-crush`).
+
+## License
+
+Licensed under either of [MIT](LICENSE-MIT) or [Apache License 2.0](LICENSE-APACHE) at
+your option.

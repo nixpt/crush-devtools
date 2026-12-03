@@ -4,15 +4,33 @@ Meta-package (like Debian's build-essential): one capsule that names a set of li
 Members: crush-test, diff and snapshot (snapshot needs the fs sandbox: fs.exists/read/write/mkdir/rm).
 
 Its `capsule.toml` lists them as `[[dependencies]]` and its entry imports each, so
-`crush-pkg check` here compiles all of them together (zero capabilities for essentials).
+`crush-pkg check` here compiles all of them together.
 
-## Limitation (crush-pkg today)
+## Use
 
-crush-pkg does not resolve a dependency's own dependencies. An app that depends only on
-`crush-devtools` does NOT get the members; it must list the members itself. Until crush-pkg gains
-transitive resolution, or a registry expands a bundle into direct dependencies
-(`crush-pkg add crush-devtools`), treat this as the canonical member list plus a compile check.
-Path dependencies assume the sibling layout (`../x-crush`).
+`crush-devtools` is a list of capsules that belong together. crush-pkg does not follow dependencies
+of dependencies yet (see its MANIFEST.md), so a dependency on `crush-devtools` alone will not pull its
+members in. Copy the members you want into your own `capsule.toml`:
+
+```toml
+[[dependencies]]
+name = "crush-test"
+git  = "https://github.com/nixpt/crush-test"
+tag  = "v0.1.0"
+
+[[dependencies]]
+name = "diff"
+git  = "https://github.com/nixpt/diff-crush"
+tag  = "v0.1.0"
+
+[[dependencies]]
+name = "snapshot"
+git  = "https://github.com/nixpt/snapshot-crush"
+tag  = "v0.1.0"
+```
+
+then `import` each by name (`-` becomes `_`: `import crush_test`). Every member is also a
+standalone capsule in the [capsules](https://github.com/nixpt/capsules) index.
 
 ## License
 

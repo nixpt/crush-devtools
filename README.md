@@ -1,7 +1,7 @@
 # crush-devtools
 
 Meta-package (like Debian's build-essential): one capsule that names a set of libraries.
-Members: crush-test, diff and snapshot (snapshot needs the fs sandbox: fs.exists/read/write/mkdir/rm).
+Members: crush-test, diff and snapshot (snapshot needs the fs sandbox: fs.exists/read/write/mkdir/rm; crush-test's suite_run needs io.print and sys.exit).
 
 Its `capsule.toml` lists them as `[[dependencies]]` and its entry imports each, so
 `crush-pkg check` here compiles all of them together.

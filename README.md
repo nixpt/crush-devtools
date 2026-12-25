@@ -1,7 +1,7 @@
 # crush-devtools
 
 Meta-package (like Debian's build-essential): one capsule that names a set of libraries.
-Members: crush-test, diff and snapshot (snapshot needs the fs sandbox: fs.exists/read/write/mkdir/rm; crush-test's suite_run needs io.print and sys.exit).
+Members: crush-test, diff and snapshot (snapshot needs the fs sandbox: fs.exists/read/write/mkdir/rm; crush-test needs io.print, sys.exit and time.now_ms).
 
 Its `capsule.toml` lists them as `[[dependencies]]` and its entry imports each, so
 `crush-pkg check` here compiles all of them together.
@@ -16,7 +16,7 @@ members in. Copy the members you want into your own `capsule.toml`:
 [[dependencies]]
 name = "crush-test"
 git  = "https://github.com/nixpt/crush-test"
-tag  = "v0.1.0"
+tag  = "v0.1.2"
 
 [[dependencies]]
 name = "diff"
